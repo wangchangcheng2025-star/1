@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trò chơi Oẳn tù tì</title>
+    <style>
+        body { 
+            font-family: Arial; 
+            text-align: center; 
+            background-color: #f0f8ff;
+            padding: 20px;
+        }
+        .choice { 
+            font-size: 60px; 
+            cursor: pointer; 
+            margin: 15px;
+            display: inline-block;
+        }
+        #result { 
+            font-size: 24px; 
+            margin-top: 20px; 
+            font-weight: bold;
+        }
+        #playButton {
+            padding: 15px 30px;
+            font-size: 20px;
+            background-color: #0084ff;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Oẳn Tù Tì!</h1>
+    <p>Bấm nút để chơi!</p>
+
+    <button id="playButton">BẮT ĐẦU</button>
+
+    <div id="choices" style="display: none;">
+        <p>Máy đã ra...</p>
+        <div id="computerChoice" class="choice">?</div>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        const choices = ['✊', '✌️', '✋']; // 石头、剪刀、布
+        const playButton = document.getElementById('playButton');
+        const choicesDiv = document.getElementById('choices');
+        const computerChoiceEl = document.getElementById('computerChoice');
+        const resultEl = document.getElementById('result');
+
+        playButton.addEventListener('click', () => {
+            // 隐藏按钮，显示结果区
+            playButton.style.display = 'none';
+            choicesDiv.style.display = 'block';
+
+            // 电脑随机选择
+            const randomIndex = Math.floor(Math.random() * choices.length);
+            const computerChoice = choices[randomIndex];
+            computerChoiceEl.textContent = computerChoice;
+
+            // （可选）简单的动画效果，让结果呈现更有趣
+            let count = 0;
+            let shuffleInterval = setInterval(() => {
+                computerChoiceEl.textContent = choices[count % choices.length];
+                count++;
+                if (count > 10) { // 切换10次后停止
+                    clearInterval(shuffleInterval);
+                    computerChoiceEl.textContent = computerChoice;
+                    // 显示结果文本
+                    resultEl.textContent = `Máy tính ra: ${computerChoice}`;
+                    // 重新显示按钮以便再玩一次
+                    playButton.style.display = 'inline-block';
+                    playButton.textContent = 'CHƠI LẠI';
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>
